@@ -1,0 +1,11 @@
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\bin\Debug\net8.0\THEONEEAD.Domain.deps.json
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\bin\Debug\net8.0\THEONEEAD.Domain.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\bin\Debug\net8.0\THEONEEAD.Domain.pdb
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.GeneratedMSBuildEditorConfig.editorconfig
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.AssemblyInfoInputs.cache
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.AssemblyInfo.cs
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.csproj.CoreCompileInputs.cache
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\refint\THEONEEAD.Domain.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.pdb
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\ref\THEONEEAD.Domain.dll

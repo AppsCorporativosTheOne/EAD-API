@@ -1,0 +1,15 @@
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.csproj.AssemblyReference.cache
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.GeneratedMSBuildEditorConfig.editorconfig
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.AssemblyInfoInputs.cache
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.AssemblyInfo.cs
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.csproj.CoreCompileInputs.cache
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\bin\Debug\net8.0\THEONEEAD.Application.deps.json
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\bin\Debug\net8.0\THEONEEAD.Application.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\bin\Debug\net8.0\THEONEEAD.Application.pdb
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\bin\Debug\net8.0\THEONEEAD.Domain.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\bin\Debug\net8.0\THEONEEAD.Domain.pdb
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEA.351DB3E0.Up2Date
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\refint\THEONEEAD.Application.dll
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.pdb
+e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\ref\THEONEEAD.Application.dll
