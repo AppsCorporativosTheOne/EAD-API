@@ -17,3 +17,4 @@ e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Infrastructure\obj\Debug\net8.0\refint\THE
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Infrastructure\obj\Debug\net8.0\THEONEEAD.Infrastructure.pdb
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Infrastructure\obj\Debug\net8.0\THEONEEAD.Infrastructure.genruntimeconfig.cache
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Infrastructure\obj\Debug\net8.0\ref\THEONEEAD.Infrastructure.dll
+E:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Infrastructure\obj\Debug\net8.0\THEONEEAD.Infrastructure.sourcelink.json

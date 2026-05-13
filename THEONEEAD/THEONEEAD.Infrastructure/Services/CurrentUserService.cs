@@ -22,7 +22,7 @@ public sealed class CurrentUserService : ICurrentUserService
         get
         {
             var estudanteClaim = _httpContextAccessor.HttpContext?.User?.FindFirst("estudante_id")?.Value;
-            if (int.TryParse(estudanteClaim, out var estudanteId))
+            if (int.TryParse(estudanteClaim, out var estudanteId) && estudanteId > 0)
                 return estudanteId;
 
             var header = _httpContextAccessor.HttpContext?.Request.Headers["X-Estudante-Id"].FirstOrDefault();
@@ -37,4 +37,6 @@ public sealed class CurrentUserService : ICurrentUserService
     public string? LoginEmail =>
         _httpContextAccessor.HttpContext?.User?.FindFirst(JwtRegisteredClaimNames.Email)?.Value
         ?? _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.Email)?.Value;
+
+    public string? EadRole => _httpContextAccessor.HttpContext?.User?.FindFirst("ead_role")?.Value;
 }

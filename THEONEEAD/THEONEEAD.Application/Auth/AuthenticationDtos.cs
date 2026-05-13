@@ -2,7 +2,12 @@ namespace THEONEEAD.Application.Auth;
 
 public sealed record AutenticacaoRequestDto(string? Login, string? Senha);
 
-public sealed record AutenticacaoResponseDto(string AccessToken, DateTime DataAcesso, string? Login);
+public sealed record AutenticacaoResponseDto(
+    string AccessToken,
+    DateTime DataAcesso,
+    string? Login,
+    string EadRole,
+    byte Perfil);
 
 public sealed record EsqueciSenhaRequest(string? Login, string? Cpf);
 

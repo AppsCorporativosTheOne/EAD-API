@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UU7YXAW9lAM=",
+  "dgSpecHash": "8Z/KTebzZxw=",
   "success": true,
-  "projectFilePath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
+  "projectFilePath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\leosi\\.nuget\\packages\\awssdk.core\\3.7.100.14\\awssdk.core.3.7.100.14.nupkg.sha512",
     "C:\\Users\\leosi\\.nuget\\packages\\awssdk.securitytoken\\3.7.100.14\\awssdk.securitytoken.3.7.100.14.nupkg.sha512",

@@ -20,6 +20,7 @@ public sealed class AcademicMySqlDbContext : DbContext
     public DbSet<DisciplinaEad> DisciplinasEad => Set<DisciplinaEad>();
     public DbSet<Conteudo> ConteudosEad => Set<Conteudo>();
     public DbSet<Dependencia> DependenciasEad => Set<Dependencia>();
+    public DbSet<EadCobrancaParcelaEntity> EadCobrancaParcelas => Set<EadCobrancaParcelaEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,5 +32,6 @@ public sealed class AcademicMySqlDbContext : DbContext
         modelBuilder.ApplyConfiguration(new DisciplinaEadConfiguration());
         modelBuilder.ApplyConfiguration(new ConteudoConfiguration());
         modelBuilder.ApplyConfiguration(new DependenciaConfiguration());
+        modelBuilder.ApplyConfiguration(new EadCobrancaParcelaConfiguration());
     }
 }

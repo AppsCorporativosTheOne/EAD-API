@@ -1,5 +1,7 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using THEONEEAD.Application.Auth;
 using THEONEEAD.Application.Features.Tarefas.Commands.EntregarTarefa;
 using THEONEEAD.Application.Features.Tarefas.Queries.ListarTarefasPendentes;
 
@@ -7,6 +9,7 @@ namespace THEONEEAD.API.Controllers;
 
 [ApiController]
 [Route("tarefas")]
+[Authorize(Roles = EadAuthRoles.AlunoOuProfessor)]
 public sealed class TarefasController : ControllerBase
 {
     private readonly ISender _mediator;

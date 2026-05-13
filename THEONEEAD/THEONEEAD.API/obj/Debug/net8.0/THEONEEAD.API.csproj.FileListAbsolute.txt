@@ -76,3 +76,4 @@ e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.API\bin\Debug\net8.0\Microsoft.IdentityMod
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.API\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.API\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.API\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+E:\IETECG\EAD\API\THEONEEAD\THEONEEAD.API\obj\Debug\net8.0\THEONEEAD.API.sourcelink.json

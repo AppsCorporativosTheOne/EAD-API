@@ -15,16 +15,21 @@ public sealed class JwtIssuer : IJwtIssuer
         _settings = settings;
     }
 
-    public string GerarTokenLogin(string loginEmail, byte perfil, int estudanteId)
+    public string GerarTokenLogin(string loginEmail, byte perfil, int? estudanteIdAcademico)
     {
-        var claims = new[]
+        var roleName = EadAuthRoles.ParaNomeRole(perfil);
+        var claims = new List<Claim>
         {
             new Claim(JwtRegisteredClaimNames.Sub, loginEmail),
             new Claim(JwtRegisteredClaimNames.Email, loginEmail),
             new Claim("perfil", perfil.ToString()),
-            new Claim("estudante_id", estudanteId.ToString()),
+            new Claim("ead_role", roleName),
+            new Claim(ClaimTypes.Role, roleName),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
+
+        if (estudanteIdAcademico is > 0)
+            claims.Add(new Claim("estudante_id", estudanteIdAcademico.Value.ToString()));
 
         return EmitirJwt(claims, TimeSpan.FromMinutes(_settings.AccessTokenExpiration));
     }

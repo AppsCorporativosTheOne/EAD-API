@@ -20,13 +20,14 @@ public sealed class PostarForumCommandHandler : IRequestHandler<PostarForumComma
 
     public async Task<string> Handle(PostarForumCommand request, CancellationToken cancellationToken)
     {
-        var alunoId = _currentUser.EstudanteId ?? throw new InvalidOperationException("Estudante não identificado.");
+        var (alunoId, autorLogin) = ResolverAutor(_currentUser);
 
         var doc = new ForumMensagemDto
         {
             Tipo = request.Tipo,
             ReferenciaId = request.ReferenciaId,
             AlunoId = alunoId,
+            AutorLogin = autorLogin,
             Mensagem = request.Mensagem.Trim(),
             CriadoEm = DateTime.UtcNow,
             Respostas = new List<ForumRespostaDto>()
@@ -34,5 +35,16 @@ public sealed class PostarForumCommandHandler : IRequestHandler<PostarForumComma
 
         await _forum.InserirAsync(doc, cancellationToken);
         return doc.Id ?? string.Empty;
+    }
+
+    private static (int AlunoId, string? AutorLogin) ResolverAutor(ICurrentUserService u)
+    {
+        if (u.EstudanteId is { } id && id > 0)
+            return (id, null);
+
+        if (!string.IsNullOrWhiteSpace(u.LoginEmail))
+            return (0, u.LoginEmail.Trim());
+
+        throw new InvalidOperationException("Usuário não identificado para o fórum.");
     }
 }

@@ -9,3 +9,4 @@ e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.d
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\refint\THEONEEAD.Domain.dll
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.pdb
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\ref\THEONEEAD.Domain.dll
+E:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Domain\obj\Debug\net8.0\THEONEEAD.Domain.sourcelink.json

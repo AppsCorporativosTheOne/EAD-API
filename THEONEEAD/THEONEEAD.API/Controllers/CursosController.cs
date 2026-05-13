@@ -1,5 +1,7 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using THEONEEAD.Application.Auth;
 using THEONEEAD.Application.Features.Cursos.Queries.ListarCursosDoAluno;
 using THEONEEAD.Application.Features.Cursos.Queries.ObterCursoPorId;
 
@@ -7,6 +9,7 @@ namespace THEONEEAD.API.Controllers;
 
 [ApiController]
 [Route("cursos")]
+[Authorize(Roles = EadAuthRoles.AlunoOuProfessor)]
 public sealed class CursosController : ControllerBase
 {
     private readonly ISender _mediator;

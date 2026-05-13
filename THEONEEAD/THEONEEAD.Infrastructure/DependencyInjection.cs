@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
 using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
+using System.Security.Claims;
 using System.Text;
 using THEONEEAD.Application.Auth;
 using THEONEEAD.Application.Common.Interfaces;
@@ -28,6 +29,7 @@ public static class DependencyInjection
         services.AddDbContext<AcademicMySqlDbContext>(options =>
             options.UseMySql(mysql, new MySqlServerVersion(new Version(8, 0, 36))));
 
+        services.AddScoped<IUsuarioEadAdminRepository, UsuarioEadAdminRepository>();
         services.AddScoped<ICursoEadRepository, CursoEadRepository>();
         services.AddScoped<IDisciplinaEadRepository, DisciplinaEadRepository>();
         services.AddScoped<IConteudoRepository, ConteudoRepository>();
@@ -45,6 +47,10 @@ public static class DependencyInjection
         services.AddScoped<IProgressoAlunoRepository, ProgressoAlunoMongoRepository>();
         services.AddScoped<IForumRepository, ForumMongoRepository>();
         services.AddScoped<ITarefaEntregaRepository, TarefaEntregaMongoRepository>();
+        services.AddScoped<ICalendarioEventosRepository, CalendarioEventosMongoRepository>();
+
+        services.AddScoped<ICobrancaRepository, CobrancaRepository>();
+        services.AddScoped<ICobrancaCalendarioSincronizador, CobrancaCalendarioSincronizador>();
 
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
@@ -86,7 +92,8 @@ public static class DependencyInjection
                     ValidateAudience = true,
                     ValidateLifetime = true,
                     ValidIssuer = jwt.Issuer,
-                    ValidAudience = jwt.Audience
+                    ValidAudience = jwt.Audience,
+                    RoleClaimType = ClaimTypes.Role
                 };
             });
     }

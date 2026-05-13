@@ -8,4 +8,7 @@ public interface ICurrentUserService
 
     /// <summary>E-mail de login (JWT) quando autenticado.</summary>
     string? LoginEmail { get; }
+
+    /// <summary>Perfil EAD: <c>aluno</c>, <c>professor</c> ou <c>administrador</c> (claim <c>ead_role</c>).</summary>
+    string? EadRole { get; }
 }

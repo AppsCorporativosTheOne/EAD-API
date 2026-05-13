@@ -13,3 +13,4 @@ e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.App
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\refint\THEONEEAD.Application.dll
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.pdb
 e:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\ref\THEONEEAD.Application.dll
+E:\IETECG\EAD\API\THEONEEAD\THEONEEAD.Application\obj\Debug\net8.0\THEONEEAD.Application.sourcelink.json

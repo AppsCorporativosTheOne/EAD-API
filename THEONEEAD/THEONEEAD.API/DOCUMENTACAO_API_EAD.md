@@ -120,6 +120,52 @@ Lista conteúdos do tipo **tarefa** ainda **não concluídos**, liberados pelas 
 
 ---
 
+## Correção de tarefas (professor e administrador)
+
+Requer JWT com perfil **`professor`** ou **`administrador`** (`ead_role` / claim de role).
+
+Cada entrega no MongoDB possui `_id` (string hex), dados enviados pelo aluno e, após avaliação, `nota`, `comentarioCorrecao`, `avaliadoEm`, `avaliadoPor` e `pendenteCorrecao: false`.
+
+### GET `/correcoes/tarefas/entregas`
+
+Lista entregas registradas (`POST /tarefas/{conteudoId}/entregar`).
+
+**Query (opcional):**
+
+| Parâmetro | Descrição |
+|-----------|-----------|
+| `apenasPendentes` | `true` (padrão quando `todas` é `false`): só fila de correção. `false`: só já avaliadas. |
+| `todas` | `true`: ignora filtro de situação (pendentes + avaliadas). |
+| `cursoAcademicoId` | Filtra por curso acadêmico (`cursos.id`). |
+| `conteudoId` | Filtra por conteúdo (`conteudos_ead.id`). |
+| `estudanteId` | Filtra por aluno (`estudantes.id`). |
+| `limite` | Máximo de linhas (1–500, padrão 100). |
+
+**Resposta:** array de `TarefaEntregaCorrecaoItemDto` (inclui `nomeCurso`, `nomeDisciplina`, `tituloConteudo` quando o conteúdo existe no MySQL).
+
+### GET `/correcoes/tarefas/entregas/{entregaId}`
+
+Detalhe de uma entrega (`entregaId` = `_id` Mongo em string).
+
+### POST `/correcoes/tarefas/entregas/{entregaId}/avaliar`
+
+Registra nota e encerra pendência de correção.
+
+**Body:**
+
+```json
+{
+  "nota": 8.5,
+  "comentarioCorrecao": "Ótimo raciocínio; revisar seção 2."
+}
+```
+
+**`nota`:** decimal entre **0** e **10**. `comentarioCorrecao` opcional (máx. 4000 caracteres).
+
+**Resposta:** `204 No Content`
+
+---
+
 ## Admin (backoffice)
 
 ### POST `/admin/cursos`

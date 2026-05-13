@@ -2471,11 +2471,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
+      "projectUniqueName": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
       "projectName": "THEONEEAD.API",
-      "projectPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
+      "projectPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\THEONEEAD.API.csproj",
       "packagesPath": "C:\\Users\\leosi\\.nuget\\packages\\",
-      "outputPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\obj\\",
+      "outputPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2497,11 +2497,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Application\\THEONEEAD.Application.csproj": {
-              "projectPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Application\\THEONEEAD.Application.csproj"
+            "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Application\\THEONEEAD.Application.csproj": {
+              "projectPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Application\\THEONEEAD.Application.csproj"
             },
-            "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Infrastructure\\THEONEEAD.Infrastructure.csproj": {
-              "projectPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Infrastructure\\THEONEEAD.Infrastructure.csproj"
+            "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Infrastructure\\THEONEEAD.Infrastructure.csproj": {
+              "projectPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Infrastructure\\THEONEEAD.Infrastructure.csproj"
             }
           }
         }

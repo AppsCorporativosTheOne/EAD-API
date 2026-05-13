@@ -8,9 +8,6 @@ namespace THEONEEAD.Infrastructure.Auth;
 
 public sealed class AuthenticationService : IAuthenticationService
 {
-    /// <summary>Valor observado na base (<c>usuarios_ead.perfil</c>).</summary>
-    public const byte PerfilAlunoPadrao = 2;
-
     private readonly AcademicMySqlDbContext _db;
     private readonly IPasswordHasherEad _passwordHasher;
     private readonly IJwtIssuer _jwt;
@@ -48,15 +45,21 @@ public sealed class AuthenticationService : IAuthenticationService
         if (!_passwordHasher.Verify(dto.Senha, usuario.Senha))
             throw new AuthenticationFailureException("Dados de acesso incorretos.");
 
-        var estudanteId = await ResolverEstudanteIdAsync(usuario, loginNorm, cancellationToken);
+        var estudanteId = await ResolverEstudanteIdParaLoginAsync(usuario, loginNorm, cancellationToken);
 
         usuario.UltimoAcessoUtc = DateTime.UtcNow;
-        usuario.EstudanteIdAcademico = estudanteId;
+        if (estudanteId is > 0)
+            usuario.EstudanteIdAcademico = estudanteId;
         await _db.SaveChangesAsync(cancellationToken);
 
-        var token = _jwt.GerarTokenLogin(loginNorm, usuario.Perfil, estudanteId);
+        var tokenEstudante = estudanteId is > 0
+            ? estudanteId
+            : usuario.EstudanteIdAcademico is > 0 ? usuario.EstudanteIdAcademico : null;
 
-        return new AutenticacaoResponseDto(token, DateTime.UtcNow, loginNorm);
+        var token = _jwt.GerarTokenLogin(loginNorm, usuario.Perfil, tokenEstudante);
+
+        var role = EadAuthRoles.ParaNomeRole(usuario.Perfil);
+        return new AutenticacaoResponseDto(token, DateTime.UtcNow, loginNorm, role, usuario.Perfil);
     }
 
     public async Task<string> EsqueciSenhaAsync(EsqueciSenhaRequest dto, CancellationToken cancellationToken = default)
@@ -121,7 +124,7 @@ public sealed class AuthenticationService : IAuthenticationService
                 Login = emailNorm,
                 Senha = _passwordHasher.Hash(dto.Senha),
                 Status = false,
-                Perfil = PerfilAlunoPadrao,
+                Perfil = EadPerfilCodigos.Aluno,
                 TokenPrimeiroAcessoEmail = tokenValidacaoEmail,
                 EstudanteIdAcademico = estudante.Id
             };
@@ -184,7 +187,22 @@ public sealed class AuthenticationService : IAuthenticationService
         await _db.SaveChangesAsync(cancellationToken);
     }
 
-    private async Task<int> ResolverEstudanteIdAsync(UsuarioEadEntity usuario, string loginNorm, CancellationToken cancellationToken)
+    private async Task<int?> ResolverEstudanteIdParaLoginAsync(UsuarioEadEntity usuario, string loginNorm, CancellationToken cancellationToken)
+    {
+        if (usuario.Perfil == EadPerfilCodigos.Aluno)
+            return await ResolverEstudanteIdAlunoObrigatorioAsync(usuario, loginNorm, cancellationToken);
+
+        if (usuario.EstudanteIdAcademico is { } id && id > 0)
+        {
+            var existe = await _db.Estudantes.AnyAsync(e => e.Id == id, cancellationToken);
+            if (existe) return id;
+        }
+
+        var porEmail = await BuscarEstudantePorEmailAsync(loginNorm, cancellationToken);
+        return porEmail?.Id;
+    }
+
+    private async Task<int> ResolverEstudanteIdAlunoObrigatorioAsync(UsuarioEadEntity usuario, string loginNorm, CancellationToken cancellationToken)
     {
         if (usuario.EstudanteIdAcademico is { } id && id > 0)
         {

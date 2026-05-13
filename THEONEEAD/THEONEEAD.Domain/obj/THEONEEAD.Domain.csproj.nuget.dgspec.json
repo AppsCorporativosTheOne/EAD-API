@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj": {}
+    "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj": {}
   },
   "projects": {
-    "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj": {
+    "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj",
+        "projectUniqueName": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj",
         "projectName": "THEONEEAD.Domain",
-        "projectPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj",
+        "projectPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\THEONEEAD.Domain.csproj",
         "packagesPath": "C:\\Users\\leosi\\.nuget\\packages\\",
-        "outputPath": "e:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\obj\\",
+        "outputPath": "E:\\IETECG\\EAD\\API\\THEONEEAD\\THEONEEAD.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

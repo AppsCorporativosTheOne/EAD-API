@@ -20,6 +20,7 @@ public sealed class ForumMongoRepository : IForumRepository
         var update = Builders<ForumDoc>.Update.Push(x => x.Respostas, new ForumRespostaDoc
         {
             AlunoId = resposta.AlunoId,
+            AutorLogin = resposta.AutorLogin,
             Mensagem = resposta.Mensagem,
             CriadoEm = resposta.CriadoEm
         });
@@ -35,11 +36,13 @@ public sealed class ForumMongoRepository : IForumRepository
             Tipo = mensagem.Tipo,
             ReferenciaId = mensagem.ReferenciaId,
             AlunoId = mensagem.AlunoId,
+            AutorLogin = mensagem.AutorLogin,
             Mensagem = mensagem.Mensagem,
             CriadoEm = mensagem.CriadoEm,
             Respostas = mensagem.Respostas.Select(r => new ForumRespostaDoc
             {
                 AlunoId = r.AlunoId,
+                AutorLogin = r.AutorLogin,
                 Mensagem = r.Mensagem,
                 CriadoEm = r.CriadoEm
             }).ToList()
@@ -55,29 +58,77 @@ public sealed class ForumMongoRepository : IForumRepository
             .SortByDescending(x => x.CriadoEm)
             .ToListAsync(cancellationToken);
 
-        return items.Select(x => new ForumMensagemDto
+        return items.Select(MapDoc).ToList();
+    }
+
+    public async Task<ForumMensagemDto?> ObterPorIdAsync(string id, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+            return null;
+
+        var x = await _col.Find(d => d.Id == id).FirstOrDefaultAsync(cancellationToken);
+        return x is null ? null : MapDoc(x);
+    }
+
+    public async Task<IReadOnlyList<ForumMensagemDto>> ListarMinhasInteracoesAsync(
+        int? estudanteId,
+        string? loginEmail,
+        int limite,
+        CancellationToken cancellationToken = default)
+    {
+        var cap = Math.Clamp(limite, 1, 200);
+        var parts = new List<FilterDefinition<ForumDoc>>();
+
+        if (estudanteId is > 0)
+        {
+            var sid = estudanteId.Value;
+            parts.Add(Builders<ForumDoc>.Filter.Eq(x => x.AlunoId, sid));
+            parts.Add(Builders<ForumDoc>.Filter.ElemMatch(x => x.Respostas, r => r.AlunoId == sid));
+        }
+
+        if (!string.IsNullOrWhiteSpace(loginEmail))
+        {
+            var em = loginEmail.Trim();
+            parts.Add(Builders<ForumDoc>.Filter.Eq(x => x.AutorLogin, em));
+            parts.Add(Builders<ForumDoc>.Filter.ElemMatch(x => x.Respostas, r => r.AutorLogin == em));
+        }
+
+        if (parts.Count == 0)
+            return Array.Empty<ForumMensagemDto>();
+
+        var filter = Builders<ForumDoc>.Filter.Or(parts);
+        var items = await _col.Find(filter).SortByDescending(x => x.CriadoEm).Limit(cap).ToListAsync(cancellationToken);
+        return items.Select(MapDoc).ToList();
+    }
+
+    private static ForumMensagemDto MapDoc(ForumDoc x) =>
+        new()
         {
             Id = x.Id,
             Tipo = x.Tipo,
             ReferenciaId = x.ReferenciaId,
             AlunoId = x.AlunoId,
+            AutorLogin = x.AutorLogin,
             Mensagem = x.Mensagem,
             CriadoEm = x.CriadoEm,
             Respostas = x.Respostas.Select(r => new ForumRespostaDto
             {
                 AlunoId = r.AlunoId,
+                AutorLogin = r.AutorLogin,
                 Mensagem = r.Mensagem,
                 CriadoEm = r.CriadoEm
             }).ToList()
-        }).ToList();
-    }
+        };
 
+    [MongoDB.Bson.Serialization.Attributes.BsonIgnoreExtraElements]
     private sealed class ForumDoc
     {
         public string Id { get; set; } = string.Empty;
+
         public ForumTipoReferencia Tipo { get; set; }
         public int ReferenciaId { get; set; }
         public int AlunoId { get; set; }
+        public string? AutorLogin { get; set; }
         public string Mensagem { get; set; } = string.Empty;
         public DateTime CriadoEm { get; set; }
         public List<ForumRespostaDoc> Respostas { get; set; } = new();
@@ -86,6 +137,7 @@ public sealed class ForumMongoRepository : IForumRepository
     private sealed class ForumRespostaDoc
     {
         public int AlunoId { get; set; }
+        public string? AutorLogin { get; set; }
         public string Mensagem { get; set; } = string.Empty;
         public DateTime CriadoEm { get; set; }
     }

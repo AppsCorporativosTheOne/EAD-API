@@ -7,4 +7,5 @@ public sealed class MongoSettings
     public string ProgressoCollection { get; set; } = "aluno_curso_progresso";
     public string ForumCollection { get; set; } = "forum_threads";
     public string TarefaEntregaCollection { get; set; } = "tarefa_entregas";
+    public string CalendarioEventosCollection { get; set; } = "calendario_eventos";
 }

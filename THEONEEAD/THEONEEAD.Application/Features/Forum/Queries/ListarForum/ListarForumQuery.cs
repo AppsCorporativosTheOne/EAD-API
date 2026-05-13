@@ -12,6 +12,7 @@ public sealed class ForumThreadDto
     public string Tipo { get; init; } = string.Empty;
     public int ReferenciaId { get; init; }
     public int AlunoId { get; init; }
+    public string? AutorLogin { get; init; }
     public string Mensagem { get; init; } = string.Empty;
     public DateTime CriadoEm { get; init; }
     public IReadOnlyList<ForumRespostaItemDto> Respostas { get; init; } = Array.Empty<ForumRespostaItemDto>();
@@ -20,6 +21,7 @@ public sealed class ForumThreadDto
 public sealed class ForumRespostaItemDto
 {
     public int AlunoId { get; init; }
+    public string? AutorLogin { get; init; }
     public string Mensagem { get; init; } = string.Empty;
     public DateTime CriadoEm { get; init; }
 }
@@ -42,11 +44,13 @@ public sealed class ListarForumQueryHandler : IRequestHandler<ListarForumQuery, 
             Tipo = f.Tipo.ToString().ToLowerInvariant(),
             ReferenciaId = f.ReferenciaId,
             AlunoId = f.AlunoId,
+            AutorLogin = f.AutorLogin,
             Mensagem = f.Mensagem,
             CriadoEm = f.CriadoEm,
             Respostas = f.Respostas.Select(r => new ForumRespostaItemDto
             {
                 AlunoId = r.AlunoId,
+                AutorLogin = r.AutorLogin,
                 Mensagem = r.Mensagem,
                 CriadoEm = r.CriadoEm
             }).ToList()
